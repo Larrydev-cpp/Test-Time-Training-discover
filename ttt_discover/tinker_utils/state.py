@@ -5,7 +5,11 @@ import uuid
 
 import numpy as np
 
-from ttt_discover.rl.types import Action, StepResult
+try:
+    from ttt_discover.rl.types import Action, StepResult
+except ImportError:  # Allow standalone usage without Tinker/RL dependencies
+    Action = Any  # type: ignore[misc, assignment]
+    StepResult = Any  # type: ignore[misc, assignment]
 
 
 def to_json_serializable(obj):
